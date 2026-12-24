@@ -1,0 +1,21 @@
+[Desktop Entry]
+Type=Application
+Name=Calculadora
+Name[en]=Calculator
+GenericName=Calculadora
+Comment=Contas básicas, científicas e de programador, com histórico e conversões
+Exec=macbook-calculadora
+Icon=accessories-calculator
+Terminal=false
+Categories=Utility;Calculator;Qt;
+Keywords=calculadora;calculator;conta;conversão;converter;programador;hexadecimal;kcalc;
+StartupWMClass=macbook-calculadora
+Actions=cientifica;programador;
+
+[Desktop Action cientifica]
+Name=Científica
+Exec=macbook-calculadora --cientifica
+
+[Desktop Action programador]
+Name=Programador
+Exec=macbook-calculadora --programador
