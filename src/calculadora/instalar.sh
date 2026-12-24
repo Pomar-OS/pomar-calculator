@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Calculadora do Pomar OS (estilo macOS) no lugar do KCalc, que fica instalado como reserva (fora da Colheita e da
+# Calculadora do Pomar OS (estilo macOS) no lugar do KCalc, que fica instalado como reserva (fora dos Apps e da
 # Dock). Idempotente.
 #   /usr/local/bin/macbook-calculadora                     o app
 #   /usr/local/share/pomar/calculadora/motor.py            o motor das contas
 #   /usr/local/share/applications/macbook-calculadora.desktop
-#   /usr/local/share/applications/org.kde.kcalc.desktop    cópia do KCalc com NoDisplay=true (esconde da Colheita)
+#   /usr/local/share/applications/org.kde.kcalc.desktop    cópia do KCalc com NoDisplay=true (esconde dos Apps)
 # Na Dock do usuário, o item do KCalc vira o da Calculadora (mesma posição).
 # Uso (root): instalar.sh <usuário>        instalar.sh --remover <usuário>
 set -euo pipefail
@@ -39,7 +39,7 @@ install -Dm644 "$AQUI/motor.py" /usr/local/share/pomar/calculadora/motor.py
 install -Dm644 "$AQUI/macbook-calculadora.desktop" "$APPS/macbook-calculadora.desktop"
 python3 -m py_compile /usr/local/bin/macbook-calculadora /usr/local/share/pomar/calculadora/motor.py
 rm -rf /usr/local/bin/__pycache__
-# O KCalc continua instalado, só some da Colheita (e do menu)
+# O KCalc continua instalado, só some dos Apps (e do menu)
 if [ -f /usr/share/applications/org.kde.kcalc.desktop ]; then
   grep -v '^NoDisplay=' /usr/share/applications/org.kde.kcalc.desktop | sed '0,/^\[Desktop Entry\]/s//[Desktop Entry]\nNoDisplay=true/' \
     > "$APPS/org.kde.kcalc.desktop"

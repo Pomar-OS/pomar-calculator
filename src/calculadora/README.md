@@ -1,7 +1,7 @@
 # Calculadora
 
 A Calculadora do macOS Sequoia, feita para o Pomar OS (PyQt5). Substitui o KCalc, que continua instalado como
-reserva (fora da Colheita e da Dock).
+reserva (fora dos Apps e da Dock).
 
 ## O que tem
 - **Básica (⌘1)**, **Científica (⌘2)** e **Programador (⌘3)**; o botão da calculadora, embaixo à esquerda, abre o

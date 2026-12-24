@@ -2,7 +2,7 @@
 
 Tudo está em `scripts/remote/arquivos/calculadora/`. Fora desta pasta nada foi alterado.
 "Calculadora" é o nome do próprio macOS em português: vale para as duas marcas (pomar e apple), sem chave no
-pacote de marca. O KCalc continua instalado (40-desktop), só sai da Colheita e da Dock.
+pacote de marca. O KCalc continua instalado (40-desktop), só sai dos Apps e da Dock.
 
 ## 1. Instalação (75-macos.sh)
 
@@ -21,7 +21,7 @@ No bloco `--remover`:
 
 Sem pacote novo: só `python3-pyqt5` (já instalado). O `instalar.sh` já roda o `py_compile`.
 
-## 2. Dock padrão e Colheita (fora desta pasta; não editei)
+## 2. Dock padrão e Apps (fora desta pasta; não editei)
 
 `70-usuario.sh`, linha do `for a in arquivos macbook-launchpad ...` da Dock padrão: trocar `org.kde.kcalc` por
 `macbook-calculadora`:
@@ -31,7 +31,7 @@ Sem pacote novo: só `python3-pyqt5` (já instalado). O `instalar.sh` já roda o
 ```
 
 `macos/launchpad.py`, lista `PRIMEIRA`: trocar `'org.kde.kcalc.desktop'` por `'macbook-calculadora.desktop'`.
-(O KCalc já some da Colheita sozinho: o `instalar.sh` grava a cópia com `NoDisplay=true` em
+(O KCalc já some dos Apps sozinho: o `instalar.sh` grava a cópia com `NoDisplay=true` em
 /usr/local/share/applications/org.kde.kcalc.desktop.)
 
 `central/central.py` (Central de Controle, atalho "Calculadora", linha ~750): o comando passa a ser o nosso:
@@ -54,7 +54,7 @@ Checagens:
 
 ```bash
 chk "Calculadora na Dock no lugar do KCalc" "ls $C/plank/dock1/launchers/ | grep -q macbook-calculadora.dockitem && ! ls $C/plank/dock1/launchers/ | grep -q org.kde.kcalc.dockitem"
-chk "KCalc fora da Colheita"            "grep -q '^NoDisplay=true' /usr/local/share/applications/org.kde.kcalc.desktop"
+chk "KCalc fora dos Apps"            "grep -q '^NoDisplay=true' /usr/local/share/applications/org.kde.kcalc.desktop"
 ```
 
 Nas capturas (`app 43-calculadora kcalc`), trocar por:
