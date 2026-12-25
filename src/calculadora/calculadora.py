@@ -720,7 +720,7 @@ class Calculadora(QMainWindow):
     # ---------- teclado de botões
     def _montar_grade(self):
         for t in self.teclas:
-            t.setParent(None)
+            t.hide()
             t.deleteLater()
         self.teclas = []
         modo = self.modo
