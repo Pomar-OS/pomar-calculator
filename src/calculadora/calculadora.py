@@ -25,6 +25,12 @@ try:
     import macmenu                    # menus no estilo do Mac (comum/macmenu.py)
 except ImportError:
     macmenu = None
+try:
+    import som                        # comum/som.py: sons do sistema (Ajustes ▸ Som)
+except ImportError:
+    som = None
+if som:
+    som.ligar_beep()                  # QApplication.beep() toca o som de alerta escolhido
 
 from PyQt5.QtCore import QFileSystemWatcher, QPoint, QPointF, QRectF, QSize, QTimer, Qt, pyqtSignal     # noqa: E402
 from PyQt5.QtGui import (QColor, QFont, QFontMetricsF, QIcon, QKeySequence, QPainter, QPainterPath,   # noqa: E402
